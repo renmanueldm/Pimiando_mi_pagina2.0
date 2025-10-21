@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description"
+        content="D'reymon Barbershop: perfeccionamos tu imagen con cortes modernos y atención personalizada." />
+    <title>D'reymon Barbershop</title>
+
+    <style>
+        :root {
+            --color-principal: #1e3a8a;
+            /* Azul oscuro */
+            --color-secundario: #f59e0b;
+            /* Amarillo mostaza */
+            --color-fondo: #f8fafc;
+            --color-texto: #111827;
+            --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--fuente-principal);
+            background: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* ===== ENCABEZADO ===== */
+        header {
+            text-align: center;
+            padding: 24px 16px 12px 16px;
+        }
+
+        header h1 {
+            color: var(--color-principal);
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+        }
+
+        header h2 {
+            color: var(--color-secundario);
+            font-style: italic;
+            font-weight: 700;
+            margin-top: 0;
+        }
+
+        #contadorDisplay {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 700;
+            color: var(--color-principal);
+            font-size: 1rem;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: var(--color-principal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all .3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--color-secundario);
+            color: #111827;
+            transform: scale(1.1);
+        }
+
+        /* ===== CONTENIDO ===== */
+        main {
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .logo-container img {
+            width: 300px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+            opacity: 0;
+            transform: scale(.8);
+            animation: fadeInBounce 1.6s ease forwards;
+        }
+
+        @keyframes fadeInBounce {
+            0% {
+                opacity: 0;
+                transform: scale(.8) translateY(-20px)
+            }
+
+            60% {
+                opacity: 1;
+                transform: scale(1.03) translateY(8px)
+            }
+
+            100% {
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        main p {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .lista-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            padding: 0;
+            margin: 20px auto;
+            list-style: none;
+            max-width: 900px;
+        }
+
+        .lista-servicios li {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+            text-align: center;
+            transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+            cursor: pointer;
+        }
+
+        .lista-servicios li:hover {
+            transform: translateY(-8px) scale(1.04);
+            background: #eef3ff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+        }
+
+        .contador {
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 18px 0;
+            color: var(--color-principal);
+            font-weight: 700;
+        }
+
+        /* ===== UBICACIÓN ===== */
+        .mapa iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+            border: 0;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto {
+            text-align: center;
+            margin: 28px auto;
+        }
+
+        .contacto h3 {
+            color: var(--color-principal);
+            margin-bottom: 10px;
+        }
+
+        .contacto p {
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .btn-whatsapp {
+            background: var(--color-principal);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin: 6px;
+            transition: all .3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--color-secundario);
+            color: #111827;
+            transform: scale(1.05);
+        }
+
+        /* ===== FORMULARIO ===== */
+        form {
+            max-width: 520px;
+            margin: 18px auto;
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+            text-align: left;
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin-top: 8px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            background: var(--color-principal);
+            color: #fff;
+            border: 0;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            background: var(--color-secundario);
+            color: #111827;
+        }
+
+        /* ===== PIE DE PÁGINA ===== */
+        footer {
+            background: var(--color-principal);
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>D'reymon Barbershop</h1>
+        <h2>"Perfeccionar tu imagen es nuestra pasión"</h2>
+        <div id="contadorDisplay">Hemos atendido a +0 clientes felices este mes 😎</div>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <a href="#" data-seccion="inicio">Inicio</a>
+        <a href="#" data-seccion="servicios">Servicios</a>
+        <a href="#" data-seccion="ubicacion">Ubicación</a>
+        <a href="#" data-seccion="contacto">Contacto</a>
+    </nav>
+
+    <main id="contenido" role="main"></main>
+
+    <footer>
+        <p>&copy; 2025 D'reymon Barbershop | Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // === JavaScript  ===
+        // =====================================================
+        // Datos (Estructuras): array, map y set
+        // =====================================================
+        const servicios = [
+            "Corte moderno de cabello",
+            "Arreglo de barba",
+            "Marcado de cerquillo",
+            "Afeitado clásico",
+            "Arreglo de cejas",
+            "Color y tratamiento capilar"
+        ];
+        // Map para enlaces de contacto
+        const redes = new Map([
+            ["WhatsApp", "https://wa.me/18295523680"],
+            ["Email", "mailto:diazreymon@gmail.com"]
+        ]);
+         // Set para secciones visitadas
+        const visitados = new Set();
+        // Contador (variables para animación)
+        let contador = 0;
+        const meta = 120;
+        const velocidad = 25;
+        let contadorIntervalId = null;
+
+        // -----------------------------------------------------
+            // Función para generar lista de servicios (evita repetir HTML)
+            // Usa 'for' para recorrer el array
+        function generarListaServicios() {
+            const ul = document.createElement('ul');
+            ul.className = 'lista-servicios';
+            for (let i = 0; i < servicios.length; i++) {
+                const li = document.createElement('li');
+                li.textContent = servicios[i];
+                // ejemplo de evento sobre cada servicio:
+                li.addEventListener('click', () => alert(`Has seleccionado: ${servicios[i]}`));
+                ul.appendChild(li);
+            }
+            return ul;
+        }
+
+        // -----------------------------------------------------
+            // Función que muestra la sección solicitada sin recargar
+            // Usa switch + if
+            // -----------------------------------------------------
+        function mostrarSeccion(seccion) {
+            const cont = document.getElementById('contenido');
+            cont.innerHTML = '';
+
+            // registrar visita (Set)
+            visitados.add(seccion);
+
+            switch (seccion) {
+                case 'inicio': {
+                    const logoWrap = document.createElement('div');
+                    logoWrap.className = 'logo-container';
+                    const img = document.createElement('img');
+                    img.src = 'Barbershop.jpg';
+                    img.alt = "Interior de D'reymon Barbershop";
+                    logoWrap.appendChild(img);
+
+                    const p = document.createElement('p');
+                    p.innerHTML = `Bienvenido a <strong>D'reymon Barbershop</strong>, un espacio dedicado a perfeccionar tu imagen con cortes de calidad y atención personalizada. Nos especializamos en brindar un servicio confortable y moderno para todos nuestros clientes.`;
+                    cont.appendChild(logoWrap);
+                    cont.appendChild(p);
+                    break;
+                }
+
+                case 'servicios': {
+                    const section = document.createElement('section');
+                    section.className = 'servicios';
+                    const h3 = document.createElement('h3');
+                    h3.textContent = 'Servicios';
+                    section.appendChild(h3);
+                    const lista = generarListaServicios();
+                    section.appendChild(lista);
+                    const contDiv = document.createElement('div');
+                    contDiv.className = 'contador';
+                    contDiv.id = 'contador';
+                    contDiv.textContent = `Hemos atendido a + ${contador} clientes felices este mes 😎`;
+                    section.appendChild(contDiv);
+                    cont.appendChild(section);
+                    break;
+                }
+
+                case 'ubicacion': {
+                    const h3 = document.createElement('h3');
+                    h3.textContent = 'Ubicación';
+                    const mapaDiv = document.createElement('div');
+                    mapaDiv.className = 'mapa';
+                    const iframe = document.createElement('iframe');
+                    iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.672703097626!2d-69.85125751923962!3d18.49847882895771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf87d2b95b6fcd%3A0x5430c6bda4b87e2c!2sC.%2022%20%26%20C.%20Curazao%2C%20Santo%20Domingo%20Este!5e0!3m2!1ses!2sdo!4v1760938170916!5m2!1ses!2sdo";
+                    iframe.loading = 'lazy';
+                    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+                    iframe.allowFullscreen = true;
+                    mapaDiv.appendChild(iframe);
+                    cont.appendChild(h3);
+                    cont.appendChild(mapaDiv);
+                    break;
+                }
+
+                case 'contacto': {
+                    const section = document.createElement('section');
+                    section.className = 'contacto';
+                    const h3 = document.createElement('h3');
+                    h3.textContent = 'Contáctanos';
+                    section.appendChild(h3);
+
+                    const p = document.createElement('p');
+                    p.textContent = 'Escríbenos al WhatsApp o por correo electrónico:';
+                    section.appendChild(p);
+
+                    const iter = redes.entries();
+                    let next = iter.next();
+                    while (!next.done) {
+                        const [nombre, enlace] = next.value;
+                        const a = document.createElement('a');
+                        a.href = enlace;
+                        a.target = '_blank';
+                        a.className = 'btn-whatsapp';
+                        a.textContent = nombre;
+                        section.appendChild(a);
+                        next = iter.next();
+                    }
+
+                    const form = document.createElement('form');
+                    form.action = 'mailto:diazreymon@gmail.com';
+                    form.method = 'post';
+                    form.enctype = 'text/plain';
+
+                    const campos = [
+                        { label: 'Nombre', type: 'text', name: 'nombre' },
+                        { label: 'Email', type: 'email', name: 'email' },
+                        { label: 'Mensaje', type: 'textarea', name: 'mensaje' }
+                    ];
+
+                    for (let i = 0; i < campos.length; i++) {
+                        const c = campos[i];
+                        const lab = document.createElement('label');
+                        lab.textContent = c.label + ':';
+                        form.appendChild(lab);
+
+                        if (c.type === 'textarea') {
+                            const ta = document.createElement('textarea');
+                            ta.name = c.name;
+                            ta.rows = 5;
+                            ta.required = true;
+                            form.appendChild(ta);
+                        } else {
+                            const inp = document.createElement('input');
+                            inp.type = c.type;
+                            inp.name = c.name;
+                            inp.required = true;
+                            form.appendChild(inp);
+                        }
+                    }
+
+                    const submit = document.createElement('input');
+                    submit.type = 'submit';
+                    submit.value = 'Enviar';
+                    const reset = document.createElement('input');
+                    reset.type = 'reset';
+                    reset.value = 'Limpiar';
+                    form.appendChild(submit);
+                    form.appendChild(reset);
+
+                    section.appendChild(form);
+                    cont.appendChild(section);
+                    break;
+                }
+
+                default:
+                    cont.innerHTML = '<p>Error: sección desconocida</p>';
+            }
+
+            const contadorNodo = document.getElementById('contador');
+            const displayGlobal = document.getElementById('contadorDisplay');
+            if (contadorNodo) contadorNodo.textContent = `Hemos atendido a + ${contador} clientes felices este mes 😎`;
+            if (displayGlobal) displayGlobal.textContent = `Hemos atendido a + ${contador} clientes felices este mes 😎`;
+        }
+
+        function init() {
+            const enlaces = document.querySelectorAll('nav a[data-seccion]');
+            enlaces.forEach(a => {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const seccion = this.dataset.seccion;
+                    mostrarSeccion(seccion);
+                });
+            });
+            mostrarSeccion('inicio');
+
+            if (contadorIntervalId === null) {
+                contadorIntervalId = setInterval(() => {
+                    if (contador < meta) {
+                        contador++;
+                        const n = document.getElementById('contador');
+                        const g = document.getElementById('contadorDisplay');
+                        if (n) n.textContent = `Hemos atendido a + ${contador} clientes felices este mes 😎`;
+                        if (g) g.textContent = `Hemos atendido a + ${contador} clientes felices este mes 😎`;
+                    } else clearInterval(contadorIntervalId);
+                }, velocidad);
+            }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
